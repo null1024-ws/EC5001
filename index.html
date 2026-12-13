@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Practice quiz for EC5001 Intelligent and Digital Commerce. Business and technology halves, graded in the browser.">
+<title>EC5001 Intelligent and Digital Commerce</title>
+<script>
+try{var t=localStorage.getItem("ec5001_theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}
+</script>
+<link rel="preload" href="fonts/AlloVariableFriendly.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="top">
+      <p class="kicker" id="kicker">Practice</p>
+      <span class="top-links">
+        <a class="quiet" id="toQuiz" href="#practice">Quiz</a>
+        <a class="quiet" href="how-it-works.html">How it works</a>
+        <button class="quiet" id="themeBtn" type="button">Dark</button>
+      </span>
+    </div>
+    <h1>EC5001 Intelligent and Digital Commerce</h1>
+    <p class="lede">期末练习。Exam is 50% business (weeks 1–6) and 50% technology (weeks 7–12). Single choice, multi-select, true/false, and fill-in. Answers follow the 2026 slides.</p>
+    <div class="meta-row">
+      <a class="pill" href="#bank">Bank <b id="pBank">—</b></a>
+      <span class="pill">Seen <b id="pSeen">0</b></span>
+      <span class="pill">Accuracy <b id="pAcc">—</b></span>
+      <span class="pill" id="pBestWrap" hidden>Best round <b id="pBest">—</b></span>
+    </div>
+  </header>
+
+  <aside class="rail">
+    <p class="cover-cap">Coverage</p>
+    <div class="cover" id="cover"></div>
+  </aside>
+
+  <div class="main">
+
+  <div id="bankView" hidden>
+    <div class="picks" id="bankPicks">
+      <a class="pick" href="#business">
+        <span class="pick-k">Business</span>
+        <b id="exCount">—</b>
+        <span>Weeks 1–6. Strategy tools, infrastructure, data, security.</span>
+      </a>
+      <a class="pick" href="#technology">
+        <span class="pick-k">Technology</span>
+        <b id="lecCount">—</b>
+        <span>Weeks 7–12. Networks, web and XML, search, legal.</span>
+      </a>
+    </div>
+    <div id="bankListWrap" hidden>
+      <div class="bank-tools">
+        <div class="seg" id="bankSeg">
+          <span class="seg-pill" aria-hidden="true"></span>
+          <a href="#business" data-bank="business">Business</a>
+          <a href="#technology" data-bank="technology">Technology</a>
+        </div>
+        <a class="quiet" href="#bank">Choose a half</a>
+      </div>
+      <p class="bank-note" id="bankNote"></p>
+      <div id="bankList"></div>
+    </div>
+  </div>
+
+  <div id="practice">
+    <div class="bar">
+      <div class="count"><b id="doneCount">0</b>/<b id="roundTotal">0</b></div>
+      <div class="track"><i id="trackFill"></i></div>
+      <button class="btn primary" id="submitBtn" type="button">Submit</button>
+      <div class="steps" id="steps" role="group" aria-label="Questions in this round"></div>
+    </div>
+
+    <div class="roundcard" id="roundcard">
+      <div class="rc-left">
+        <span class="rc-round" id="rcRound">Round 1</span>
+        <span class="rc-sub" id="rcSub">—</span>
+      </div>
+      <div class="rc-right">
+        <div class="field">
+          <span class="rc-sub">Half</span>
+          <div class="seg" id="segScope">
+            <span class="seg-pill" aria-hidden="true"></span>
+            <button type="button" data-scope="all">All</button>
+            <button type="button" data-scope="biz">Business</button>
+            <button type="button" data-scope="tech">Technology</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="rc-sub">Questions</span>
+          <div class="seg" id="segSize">
+            <span class="seg-pill" aria-hidden="true"></span>
+            <button type="button" data-size="5">5</button>
+            <button type="button" data-size="8">8</button>
+            <button type="button" data-size="10">10</button>
+          </div>
+        </div>
+        <div class="rc-actions">
+          <button class="btn" id="wrongBtn" type="button">Retry wrong</button>
+          <button class="btn" id="resetBtn" type="button">Start over</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary" id="summary">
+      <div class="score-line">
+        <div class="score"><span id="scoreNum">0</span><small> / <span id="scoreTotal">0</span></small></div>
+        <div class="verdict" id="verdict"></div>
+      </div>
+      <p class="sum-h">Worth reviewing from this round</p>
+      <div id="reviewBox"></div>
+      <div class="sum-actions">
+        <button class="btn primary" id="nextBtn" type="button">Next round</button>
+        <button class="btn" id="againWrongBtn" type="button">Retry wrong</button>
+        <button class="btn" id="resetSummaryBtn" type="button">Start over</button>
+      </div>
+    </div>
+
+    <div id="questions"></div>
+  </div>
+
+  <footer>
+    <p>EC5001 Intelligent and Digital Commerce. Practice from the 2026 slides, not a past paper.</p>
+  </footer>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="data/grade.js"></script>
+<script src="data/bank-biz.js"></script>
+<script src="data/bank-tech.js"></script>
+<script src="data/questions.js"></script>
+<script src="app.js?v=1"></script>
+<script>
+(function(){
+  var btn = document.getElementById("themeBtn");
+  var media = matchMedia("(prefers-color-scheme: dark)");
+  function darkNow(){
+    var t = document.documentElement.dataset.theme;
+    if (t === "dark" || t === "light") return t === "dark";
+    return media.matches;
+  }
+  function label(){ if (btn) btn.textContent = darkNow() ? "Light" : "Dark"; }
+  label();
+  media.addEventListener("change", label);
+  if (!btn) return;
+  btn.addEventListener("click", function(){
+    var next = darkNow() ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try{ localStorage.setItem("ec5001_theme", next); }catch(e){}
+    label();
+  });
+})();
+</script>
+</body>
+</html>

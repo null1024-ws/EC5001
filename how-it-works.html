@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works · EC5001</title>
+<script>
+try{var t=localStorage.getItem("ec5001_theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="top">
+      <p class="kicker">Notes</p>
+      <span class="top-links">
+        <a class="quiet" href="./">Quiz</a>
+        <button class="quiet" id="themeBtn" type="button">Dark</button>
+      </span>
+    </div>
+    <h1>How this quiz is built</h1>
+    <p class="lede">A practice bank for the EC5001 final. The exam weights the two halves equally. Progress stays in this browser.</p>
+  </header>
+  <div class="main" style="grid-column: 1 / -1">
+    <div class="q">
+      <p class="stem">What a round does</p>
+      <p>Each round draws unseen questions first, spread across the topics still in the filter. Submit grades the round. Wrong ones can be retried. Start over clears the seen list, the accuracy, and the best score. Nothing is sent to a server.</p>
+      <p>Single-choice and true/false are right only when the chosen option matches. Multi-select is right only when the set matches exactly: a missing option and an extra option both fail. A fill-in is right only when every blank matches an accepted form. Spaces, capitalisation, and a trailing full stop are ignored.</p>
+    </div>
+    <div class="q">
+      <p class="stem">What the questions are, and are not</p>
+      <p>Every item is written from the 2026 lecture and tutorial slides. The explanation names the deck. Where a slide’s wording is narrower than a textbook, the slide wins. Two places to watch: the interchange slides call HTTP “Hyper-Text Transport”, and they use POST for updating a resource (a purchase order) and PUT for creating or replacing one.</p>
+      <p>A recalled earlier paper asked for a novel DTD, a novel site’s revenue, a director adapting that novel, a fundraising site’s canvas, and BYD’s five forces. Those stems are not repeated. The surrounding material is: DTD cardinality and defaults, revenue-model types versus business-model types, the nine canvas blocks that are drawn on the Lecture 2 slide, Porter’s definitions, and the copyright split between assignment, an exclusive licence (including a movie version), and owning a copy.</p>
+      <p>The Business Model Canvas slide is a figure. The quiz asks for the nine block names printed on it, not for a filled-in case. The 5 Vs and the five cloud characteristics are named on the slides and not defined one by one, so the questions ask you to recognise the names, not to invent a definition.</p>
+    </div>
+    <div class="q">
+      <p class="stem">The two halves</p>
+      <p>Business is weeks 1–6: e-commerce and information systems, PEST, five forces, SWOT, generic strategies, the value chain, business and revenue models, the canvas, cloud and virtualisation, databases and AI, and cybersecurity. Technology is weeks 7–12: networks and mobile, CDMA, apps, web technologies, XML and DTD, recommendation, search, and legal aspects.</p>
+    </div>
+    <p><a href="./">Back to the quiz</a></p>
+  </div>
+</div>
+<script>
+(function(){
+  var btn = document.getElementById("themeBtn");
+  var media = matchMedia("(prefers-color-scheme: dark)");
+  function darkNow(){
+    var t = document.documentElement.dataset.theme;
+    if (t === "dark" || t === "light") return t === "dark";
+    return media.matches;
+  }
+  function label(){ if (btn) btn.textContent = darkNow() ? "Light" : "Dark"; }
+  label();
+  if (!btn) return;
+  btn.addEventListener("click", function(){
+    var next = darkNow() ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try{ localStorage.setItem("ec5001_theme", next); }catch(e){}
+    label();
+  });
+})();
+</script>
+</body>
+</html>

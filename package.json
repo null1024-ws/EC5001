@@ -1,0 +1,7 @@
+{
+  "name": "ec5001-final-quiz",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/quiz.test.mjs"
+  }
+}
